@@ -45,6 +45,7 @@ STATS = [
 ]
 
 NEWS = [
+    ("Dec 2026", 'Added a 2027 points-test calculator and an AI consultation assistant to <a href="/projects/ausimmitool/">ausimmitool.com</a>.'),
     ("Aug 2026", 'Launched <a href="/projects/ausimmitool/">ausimmitool.com</a>, a public data site for Australian skilled migration.'),
     ("Jun 2026", '<a href="/projects/deblursdi/">DeblurSDI</a> presented at <strong>CVPR 2026</strong>.'),
     ("2026", "Reviewing for AAAI 2026 and ICLR 2026."),
@@ -127,10 +128,11 @@ PATENTS_NOTE = "Granted Chinese invention patents, assignee Vanjee Technology (f
 PROJECTS = [
     dict(slug="ausimmitool", cat="public", feat=True, period="Aug 2026 – Present", start=2026, end=9999,
          title="Australian Skilled-Migration Toolbox", sub="ausimmitool.com · solo, end-to-end",
-         short="A public Chinese-language data site covering ~490 occupations, rebuilt automatically every month.",
+         short="A public Chinese-language data site covering ~490 occupations, with a 2027 points calculator and an AI consultation assistant.",
          body=["Skilled-migration data in Australia is published monthly in a government dashboard that is hard to query. I built a public site that turns it into something people can use: per-occupation dashboards, a treemap heatmap of the whole EOI pool, and a watchlist that follows the occupations a visitor cares about.",
-               "The pipeline scrapes the SkillSelect dashboard (a Qlik engine over WebSocket), detects each monthly release and rebuilds the site through GitHub Actions. A Cloudflare Worker serves an LLM-based CV-to-occupation matcher and email login for synced watchlists."],
-         points=["Automated monthly data collection, cleaning and site rebuild", "Interactive treemap heatmap and occupation dashboards", "LLM CV-to-occupation matching behind a Cloudflare Worker API", "Written for a non-technical audience"],
+               "The pipeline scrapes the SkillSelect dashboard (a Qlik engine over WebSocket), detects each monthly release and rebuilds the site through GitHub Actions. A Cloudflare Worker serves an LLM-based CV-to-occupation matcher and email login for synced watchlists and profiles.",
+               "When the new points test was legislated (F2026L01742, applying from July 2027), I added a calculator that scores a profile under both the current and the new table, item by item with the regulation clause for each, and an AI consultation assistant: a tool-calling LLM agent that looks up occupation statistics and fetches official legislation and Home Affairs pages, and checks every number in its answer against what it retrieved."],
+         points=["Automated monthly data collection, cleaning and site rebuild", "Interactive treemap heatmap and occupation dashboards", "Current vs 2027 points calculator, each item tied to its regulation clause", "Tool-calling LLM agent with official-source retrieval and number checking", "LLM CV-to-occupation matching behind a Cloudflare Worker API", "Written for a non-technical audience"],
          links=[("Visit ausimmitool.com", "https://ausimmitool.com")], shots=[("1", "Watchlist view: an occupation's EOI pool, six-month trend, score distribution and auto-generated takeaways.", "Live site, ausimmitool.com")],
          fig="ausimmitool"),
     dict(slug="world-models", cat="research", period="2025 – Present", start=2025, end=9999,
@@ -197,35 +199,35 @@ PROJECTS = [
     dict(slug="thermal-reconstruction", cat="research", period="2018 – 2020", start=2018, end=2020,
          title="3D Human Thermal-Surface Reconstruction", sub="Master's research · Beijing Institute of Technology",
          short="Fusing depth and thermal cameras to build 3D human body models textured with temperature.",
-         body=["A ROS-based capture system time-synchronises an Intel RealSense D435i depth camera with a lab-built FLIR thermal camera. Point-cloud registration and global optimisation reconstruct a full 3D body model, and thermal imagery is UV-mapped onto the mesh to output a textured 3D thermal body for analysing surface heat distribution.",
+         body=["A ROS-based capture system time-synchronises an Intel RealSense D415 depth camera with a FLIR Tau2-640 thermal camera. Point-cloud registration and global optimisation reconstruct a full 3D body model, and thermal imagery is UV-mapped onto the mesh to output a textured 3D thermal body for analysing surface heat distribution.",
                "I designed the hardware, software and mechanical structure."],
          points=["ROS-based multi-camera time synchronisation", "Point-cloud registration and global optimisation", "UV-mapped thermal texture on a 3D mesh", "Face measurements: mean error 0.184 mm in size, 0.175 °C in temperature"],
          links=[], pub="thermal", shots=[("1", "Reconstructed 3D temperature fields of a face and an arm, viewed from three angles; colour runs from cooler blue to warmer red.", "Infrared Technology 2022 paper")],
          fig="thermal-reconstruction"),
-    dict(slug="smart-car", cat="research", period="2015 – 2017", start=2015, end=2017,
+    dict(slug="smart-car", cat="research", period="2015 – 2016", start=2015, end=2016,
          title="Autonomous Smart-Car — NXP Cup", sub="Tianjin University · hardware lead",
-         short="Circuit boards and vision software for a self-driving model car; National Second Prize.",
-         body=["For the China National University Smart-Car Competition (NXP Cup), I designed the car's circuit boards in Altium Designer around a Freescale K60 MCU — power supply, motor driver and CCD camera acquisition — and co-developed the software: Otsu-threshold binarisation for road-edge detection and closed-loop steering and speed control.",
-               "The team won the National Second Prize, ranked 24th of 200+ teams."],
-         points=["PCB design around a Freescale K60 MCU", "Otsu-based road-edge detection", "National Second Prize (24th of 200+)"],
+         short="Circuit boards for a self-driving model car; National Second Prize 2016.",
+         body=["For the China National University Smart-Car Competition (NXP Cup), I led the hardware of a three-person team: schematics and PCBs in Altium Designer around a Freescale K60 MCU — power supply, motor driver, CCD camera acquisition and SD-card logging — then fabrication, soldering and module-by-module bring-up starting from the power supply, with decoupling changes verified on an oscilloscope to cut noise. The car found road edges with Otsu-threshold binarisation and ran closed-loop steering and speed control.",
+               "The team won the National Second Prize in 2016."],
+         points=["PCB design around a Freescale K60 MCU", "Board bring-up and noise reduction on the oscilloscope", "National Second Prize, 2016"],
          links=[], fig="smart-car"),
 ]
 
 # ------------------------------------------------------------------ about/CV
 EDUCATION = [
     ("PhD, Engineering — Computer Vision &amp; Machine Learning", "James Cook University, Cairns", "Apr 2024 – Oct 2027 (expected)", "Advisor: Dr Tao Huang. Generative priors for sensing and inverse problems."),
-    ("MEng by Research, Optical Engineering", "Beijing Institute of Technology", "2017 – 2020", "Thesis: 3D human thermal-surface reconstruction (86.8 / 100)."),
-    ("BEng, Opto-Electronics Engineering", "Tianjin University", "2013 – 2017", "Honours thesis: THz spectroscopy of BST–silicon metamaterials (86 / 100)."),
+    ("Master of Science in Optical Engineering", "Beijing Institute of Technology", "Sep 2017 – Jul 2020", "Thesis: 3D human thermal-surface reconstruction (86.8 / 100)."),
+    ("Bachelor of Engineering, Electronic Science and Technology", "Tianjin University", "Sep 2013 – Jul 2017","Honours thesis: THz spectroscopy of BST–silicon metamaterials (86 / 100)."),
 ]
 EXPERIENCE = [
     ("Doctoral Researcher", "James Cook University, Cairns", "Apr 2024 – Present", "Generative priors for radar super-resolution and blind imaging; world models for perception; computer vision for the JCU × Queensland Government crocodile-detection system."),
-    ("Algorithm Engineer", "Vanjee Technology, Beijing", "2020 – 2024", "Radar signal processing and radar–LiDAR perception for autonomous and vehicle–road cooperative driving. Led a three-person data closed-loop team; nine granted invention patents."),
+    ("Algorithm Engineer", "Vanjee Technology, Beijing", "Jul 2020 – Mar 2024", "Radar signal processing and radar–LiDAR perception for autonomous and vehicle–road cooperative driving. Led a three-person data closed-loop team; nine granted invention patents."),
     ("Graduate Researcher", "Beijing Institute of Technology", "2018 – 2020", "Hardware, software and mechanical design for 3D human thermal-surface reconstruction."),
 ]
 HONOURS = [
     ("Postgraduate Research Stipend Scholarship (HDR)", "James Cook University", "2024 – Present"),
     ("Second-Class Academic Scholarship, awarded each year", "Beijing Institute of Technology", "2017 – 2020"),
-    ("National Second Prize, NXP Cup — ranked 24th of 200+ teams", "China National University Smart-Car Competition", "2017"),
+    ("National Second Prize, NXP Cup", "China National University Smart-Car Competition", "2016"),
     ("Golden Boot &amp; team champion", "Vanjee Technology football tournament", "2020 – 2024"),
 ]
 SERVICE = [
