@@ -11,8 +11,9 @@ TAGLINE = "I build deep-learning perception for autonomous driving, generative m
 
 BIO = [
     'I am a PhD candidate in Engineering at <a href="https://www.jcu.edu.au/">James Cook University</a>, Cairns, advised by <a href="https://research.jcu.edu.au/portfolio/tao.huang1/">Dr Tao Huang</a> in the <a href="https://www.taoicclab.com/">Intelligent Computing &amp; Communications Lab</a> (expected completion Oct 2027).',
-    'I work across the whole stack of AI for perception. At Vanjee Technology in Beijing I spent four years as an algorithm engineer on autonomous and vehicle–road cooperative driving: 3D object detection and radar–LiDAR fusion, the MIMO radar signal chain underneath them, and a data closed-loop system I led to keep models improving after deployment — with nine granted patents along the way.',
-    'In my PhD I develop generative models for inverse problems — diffusion priors that super-resolve sparse radar without paired data, and self-diffusion methods that recover images through unknown blur with no pre-training (first author, CVPR 2026) — and I am extending them toward world models for driving. I also build applied systems end to end: computer vision deployed for crocodile monitoring with the Queensland Government, and a public data platform for Australian skilled migration.',
+    'I work on sensor data, perception algorithms and field deployment. At Vanjee Technology in Beijing I spent four years as an algorithm engineer on autonomous and vehicle–road cooperative driving: 3D object detection and radar–LiDAR fusion, the MIMO radar signal chain underneath them, and a data closed-loop system I led to keep models improving after deployment — with nine granted patents along the way.',
+    'My PhD research covers radar super-resolution, blind image restoration and world models for driving. I am the first author of a <a href="/projects/deblursdi/">CVPR 2026 paper</a> on blind image restoration. My co-author G. Luo proposed the idea, and we ran experiments, tuned parameters and refined the method together.',
+    'I also work on computer vision for crocodile monitoring with the Queensland Government. Outside my research, I used AI coding tools to create <a href="/projects/ausimmitool/">AusImmiTool</a>, a website for exploring Australian skilled-migration data.',
     'My background in opto-electronics and hardware — optics, THz spectroscopy, PCB design and multi-sensor rigs — means I am comfortable from the sensor and the signal all the way up to the model and the product.',
 ]
 
@@ -22,8 +23,8 @@ PILLARS = [
      ["PyTorch", "3D detection", "BEV fusion", "point clouds", "world models"], ["ralibev", "data-closed-loop", "world-models"]),
     ("Generative models &amp; inverse problems", "Diffusion priors and self-diffusion for recovering clean images and point clouds from degraded, incomplete data.",
      ["diffusion models", "self-supervised learning", "blind deconvolution", "super-resolution"], ["deblursdi", "radarinv", "self-diffusion"]),
-    ("Applied AI &amp; systems", "Taking models into the field and building the systems around them — data loops, deployment, and full products.",
-     ["deployment", "data pipelines", "team lead", "web &amp; cloud"], ["crocodile-detection", "data-closed-loop", "ausimmitool"]),
+    ("Applied AI &amp; systems", "Deploying computer vision in the field and using data from deployed systems to improve models.",
+     ["deployment", "data pipelines", "team lead", "model evaluation"], ["crocodile-detection", "data-closed-loop", "ausimmitool"]),
     ("Signals &amp; hardware", "Radar signal processing, multi-sensor synchronisation and embedded hardware — the layer the models stand on.",
      ["MIMO radar", "FFT / CFAR / AoA", "ROS", "PCB design", "embedded MCUs"], ["mimo-radar", "thermal-reconstruction", "smart-car"]),
 ]
@@ -45,7 +46,7 @@ STATS = [
 ]
 
 NEWS = [
-    ("Dec 2026", 'Added a 2027 points-test calculator and an AI consultation assistant to <a href="/projects/ausimmitool/">ausimmitool.com</a>.'),
+    ("Dec 2026", 'A 2027 points calculator and an AI assistant are now live on <a href="/projects/ausimmitool/">ausimmitool.com</a>.'),
     ("Aug 2026", 'Launched <a href="/projects/ausimmitool/">ausimmitool.com</a>, a public data site for Australian skilled migration.'),
     ("Jun 2026", '<a href="/projects/deblursdi/">DeblurSDI</a> presented at <strong>CVPR 2026</strong>.'),
     ("2026", "Reviewing for AAAI 2026 and ICLR 2026."),
@@ -62,7 +63,7 @@ PUBS = [
          authors=["Y. Yang", "G. Luo"], me=0,
          venue="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)", venue_short="CVPR 2026",
          detail="pp. 26711–26720",
-         blurb="Zero-shot, self-supervised blind imaging: an iterative reverse self-diffusion process that starts from pure noise and jointly refines the sharp image and the unknown blur kernel — no pre-training.",
+         blurb="We jointly estimate a sharp image and its unknown blur kernel without pre-training. G. Luo proposed the idea, and we tested and refined the method together.",
          links=[("Paper", "https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Self-Diffusion_Driven_Blind_Imaging_CVPR_2026_paper.html"),
                 ("arXiv", "https://arxiv.org/abs/2510.27439"), ("Project", "/projects/deblursdi/")],
          fig="deblursdi"),
@@ -127,12 +128,12 @@ PATENTS_NOTE = "Granted Chinese invention patents, assignee Vanjee Technology (f
 # cat: research | industry | public ; feat = shown on home
 PROJECTS = [
     dict(slug="ausimmitool", cat="public", feat=True, period="Aug 2026 – Present", start=2026, end=9999,
-         title="Australian Skilled-Migration Toolbox", sub="ausimmitool.com · solo, end-to-end",
-         short="A public Chinese-language data site covering ~490 occupations, with a 2027 points calculator and an AI consultation assistant.",
-         body=["Skilled-migration data in Australia is published monthly in a government dashboard that is hard to query. I built a public site that turns it into something people can use: per-occupation dashboards, a treemap heatmap of the whole EOI pool, and a watchlist that follows the occupations a visitor cares about.",
-               "The pipeline scrapes the SkillSelect dashboard (a Qlik engine over WebSocket), detects each monthly release and rebuilds the site through GitHub Actions. A Cloudflare Worker serves an LLM-based CV-to-occupation matcher and email login for synced watchlists and profiles.",
-               "When the new points test was legislated (F2026L01742, applying from July 2027), I added a calculator that scores a profile under both the current and the new table, item by item with the regulation clause for each, and an AI consultation assistant: a tool-calling LLM agent that looks up occupation statistics and fetches official legislation and Home Affairs pages, and checks every number in its answer against what it retrieved."],
-         points=["Automated monthly data collection, cleaning and site rebuild", "Interactive treemap heatmap and occupation dashboards", "Current vs 2027 points calculator, each item tied to its regulation clause", "Tool-calling LLM agent with official-source retrieval and number checking", "LLM CV-to-occupation matching behind a Cloudflare Worker API", "Written for a non-technical audience"],
+         title="Australian Skilled-Migration Toolbox", sub="ausimmitool.com · personal project with AI-assisted development",
+         short="A Chinese-language site for exploring data on around 490 occupations. I used AI coding tools to build the site.",
+         body=["I wanted to make it easier for Chinese-speaking users to explore Australian skilled-migration data. I defined what I wanted the site to do and used AI coding tools to generate most of the web code.",
+               "The site brings together monthly SkillSelect data for around 490 occupations. Visitors can compare occupations, see how the numbers change over time and save a watchlist.",
+               "A calculator compares scores under the current and 2027 points tables. An AI assistant helps users find occupation statistics and links to official sources."],
+         points=["Monthly occupation dashboards and an interactive heatmap", "Watchlists with six-month trends and score distributions", "Side-by-side points calculations with links to the relevant rules", "AI-assisted occupation matching and source lookup"],
          links=[("Visit ausimmitool.com", "https://ausimmitool.com")], shots=[("1", "Watchlist view: an occupation's EOI pool, six-month trend, score distribution and auto-generated takeaways.", "Live site, ausimmitool.com")],
          fig="ausimmitool"),
     dict(slug="world-models", cat="research", period="2025 – Present", start=2025, end=9999,
@@ -153,7 +154,8 @@ PROJECTS = [
          title="DeblurSDI — Self-Diffusion Driven Blind Imaging", sub="First author · CVPR 2026",
          short="Zero-shot blind image restoration that recovers both the sharp image and the unknown blur, with no pre-training.",
          body=["Blind inverse problems must estimate the latent image and the unknown degradation at the same time. Existing methods suffer from unstable convergence, limited priors and sensitivity to hyperparameters.",
-               "DeblurSDI treats recovery as an iterative reverse self-diffusion process that starts from pure noise and progressively refines both the sharp image and the blur kernel. It is zero-shot and self-supervised — no pre-training and no external data — and outperforms other methods by a clear margin on combined optical aberrations and motion blur."],
+               "DeblurSDI starts from noise and progressively refines both the image and the blur kernel. It works from a single blurred image without pre-training or external data.",
+               "My co-author G. Luo proposed the original idea. Together we ran experiments to validate it, tuned the parameters and revised the structure of the method to make it work in practice."],
          points=["Joint estimation of image and blur kernel", "No pre-training, no external data", "Published at CVPR 2026"],
          links=[("CVPR paper", "https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Self-Diffusion_Driven_Blind_Imaging_CVPR_2026_paper.html"), ("arXiv", "https://arxiv.org/abs/2510.27439")],
          pub="deblursdi", shots=[("1", "Blind deblurring on FFHQ faces. DeblurSDI recovers both the sharp image and the blur kernel (inset) with no pre-training.", "CVPR 2026 paper")],
@@ -237,10 +239,10 @@ SERVICE = [
     ("Reviewer", "International Conference on Learning Representations (2025, 2026)", "2025 – 2026"),
 ]
 SKILLS = [
-    ("Programming", "Python (primary), C/C++, MATLAB, JavaScript · Linux, Git, Jupyter"),
+    ("Programming", "Python (primary), C/C++, MATLAB · Linux, Git, Jupyter"),
     ("Deep learning", "PyTorch · 3D object detection &amp; tracking · BEV / multi-sensor fusion · diffusion &amp; generative models · self-supervised learning · GPU training"),
     ("Perception &amp; 3D", "point clouds (PCL), radar heatmaps, camera vision, 3D reconstruction, OpenGL"),
-    ("Systems", "data closed-loop pipelines, model deployment on field hardware, ROS, Qt, GitHub Actions CI, Cloudflare Workers, web front-end"),
+    ("Systems", "data closed-loop pipelines, model deployment on field hardware, ROS, Qt"),
     ("Signals &amp; hardware", "MIMO radar signal processing (FFT, CFAR, angle of arrival), multi-sensor time sync, PCB design (Altium), embedded MCUs"),
     ("Languages", "Chinese (native), English"),
 ]
