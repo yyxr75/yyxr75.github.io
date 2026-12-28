@@ -13,7 +13,7 @@ BIO = [
     'I am a PhD candidate in Engineering at <a href="https://www.jcu.edu.au/">James Cook University</a>, Cairns, advised by <a href="https://research.jcu.edu.au/portfolio/tao.huang1/">Dr Tao Huang</a> in the <a href="https://www.taoicclab.com/">Intelligent Computing &amp; Communications Lab</a> (expected completion Oct 2027).',
     'I work on sensor data, perception algorithms and field deployment. At Vanjee Technology in Beijing I spent four years as an algorithm engineer on autonomous and vehicle–road cooperative driving: 3D object detection and radar–LiDAR fusion, the MIMO radar signal chain underneath them, and a data closed-loop system I led to keep models improving after deployment — with nine granted patents along the way.',
     'My PhD research covers radar super-resolution, blind image restoration and world models for driving. I am the first author of a <a href="/projects/deblursdi/">CVPR 2026 paper</a> on blind image restoration. My co-author G. Luo proposed the idea, and we ran experiments, tuned parameters and refined the method together.',
-    'I also work on computer vision for crocodile monitoring with the Queensland Government. Outside my research, I used AI coding tools to create <a href="/projects/ausimmitool/">AusImmiTool</a>, a website for exploring Australian skilled-migration data.',
+    'I also work on computer vision for crocodile monitoring with the Queensland Government.',
     'My background in opto-electronics and hardware — optics, THz spectroscopy, PCB design and multi-sensor rigs — means I am comfortable from the sensor and the signal all the way up to the model and the product.',
 ]
 
@@ -24,7 +24,7 @@ PILLARS = [
     ("Generative models &amp; inverse problems", "Diffusion priors and self-diffusion for recovering clean images and point clouds from degraded, incomplete data.",
      ["diffusion models", "self-supervised learning", "blind deconvolution", "super-resolution"], ["deblursdi", "radarinv", "self-diffusion"]),
     ("Applied AI &amp; systems", "Deploying computer vision in the field and using data from deployed systems to improve models.",
-     ["deployment", "data pipelines", "team lead", "model evaluation"], ["crocodile-detection", "data-closed-loop", "ausimmitool"]),
+     ["deployment", "data pipelines", "team lead", "model evaluation"], ["crocodile-detection", "data-closed-loop"]),
     ("Signals &amp; hardware", "Radar signal processing, multi-sensor synchronisation and embedded hardware — the layer the models stand on.",
      ["MIMO radar", "FFT / CFAR / AoA", "ROS", "PCB design", "embedded MCUs"], ["mimo-radar", "thermal-reconstruction", "smart-car"]),
 ]
@@ -46,8 +46,6 @@ STATS = [
 ]
 
 NEWS = [
-    ("Dec 2026", 'A 2027 points calculator and an AI assistant are now live on <a href="/projects/ausimmitool/">ausimmitool.com</a>.'),
-    ("Aug 2026", 'Launched <a href="/projects/ausimmitool/">ausimmitool.com</a>, a public data site for Australian skilled migration.'),
     ("Jun 2026", '<a href="/projects/deblursdi/">DeblurSDI</a> presented at <strong>CVPR 2026</strong>.'),
     ("2026", "Reviewing for AAAI 2026 and ICLR 2026."),
     ("2025", "Became Cairns Campus Officer, JCU Student Association; represented JCU at the Australian University Student Voice Conference, Gold Coast."),
@@ -150,17 +148,8 @@ PATENTS = [
 PATENTS_NOTE = "Granted Chinese invention patents, assignee Vanjee Technology (filing year shown). Plus 13 pending applications (2021–2023) on millimetre-wave radar signal processing, multi-sensor target detection and tracking, and point-cloud generation."
 
 # -------------------------------------------------------------------- projects
-# cat: research | industry | public ; feat = shown on home
+# cat: research | industry ; feat = shown on home
 PROJECTS = [
-    dict(slug="ausimmitool", cat="public", feat=True, period="Aug 2026 – Present", start=2026, end=9999,
-         title="Australian Skilled-Migration Toolbox", sub="ausimmitool.com · personal project with AI-assisted development",
-         short="A Chinese-language site for exploring data on around 490 occupations. I used AI coding tools to build the site.",
-         body=["I wanted to make it easier for Chinese-speaking users to explore Australian skilled-migration data. I defined what I wanted the site to do and used AI coding tools to generate most of the web code.",
-               "The site brings together monthly SkillSelect data for around 490 occupations. Visitors can compare occupations, see how the numbers change over time and save a watchlist.",
-               "A calculator compares scores under the current and 2027 points tables. An AI assistant helps users find occupation statistics and links to official sources."],
-         points=["Monthly occupation dashboards and an interactive heatmap", "Watchlists with six-month trends and score distributions", "Side-by-side points calculations with links to the relevant rules", "AI-assisted occupation matching and source lookup"],
-         links=[("Visit ausimmitool.com", "https://ausimmitool.com")], shots=[("1", "Watchlist view: an occupation's EOI pool, six-month trend, score distribution and auto-generated takeaways.", "Live site, ausimmitool.com")],
-         fig="ausimmitool"),
     dict(slug="world-models", cat="research", period="2025 – Present", start=2025, end=9999,
          title="World Models for Autonomous-Driving Perception", sub="PhD research · ongoing",
          short="Extending diffusion-based generative priors toward models that predict how the driving scene evolves.",

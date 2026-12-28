@@ -15,7 +15,7 @@ OUT = os.path.dirname(SRC)
 SITE = "https://yyxr75.github.io"
 
 NAV = [("Research", "/research/"), ("Projects", "/projects/"), ("About", "/about/"), ("CV", "/cv/")]
-CAT = {"research": "Research", "industry": "Industry", "public": "Public"}
+CAT = {"research": "Research", "industry": "Industry"}
 
 
 def fig(name, cls=""):
@@ -246,7 +246,6 @@ def home():
     <p class="sec-label">Experience &amp; education</p>
     <h2 id="exp-h">The path so far</h2>
     <div class="home-tl">{timeline}</div>
-    <p class="lede home-note">Outside research, I built <a href="https://ausimmitool.com" rel="noopener">ausimmitool.com</a>, a public data site for Australian skilled migration, using AI coding tools.</p>
   </section>
 
   <section class="reveal" aria-labelledby="news-h">
@@ -295,20 +294,20 @@ def research():
 
 
 def projects():
-    chips = '<div class="chips" role="group" aria-label="Filter projects"><button class="chip on" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="research" aria-pressed="false">Research</button><button class="chip" data-f="industry" aria-pressed="false">Industry</button><button class="chip" data-f="public" aria-pressed="false">Public</button></div>'
+    chips = '<div class="chips" role="group" aria-label="Filter projects"><button class="chip on" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="research" aria-pressed="false">Research</button><button class="chip" data-f="industry" aria-pressed="false">Industry</button></div>'
     cards = "".join(proj_card(p) for p in C.PROJECTS)
     body = f"""
 <section class="wrap page-h">
   <p class="kicker">Projects</p>
   <h1>Things I have built</h1>
-  <p class="lede">From a smart-car circuit board to a CVPR paper: eleven projects across research, industry and public tools, newest first.</p>
+  <p class="lede">From a smart-car circuit board to a CVPR paper: ten projects across research and industry, newest first.</p>
 </section>
 <section class="wrap blk">
   <div class="sec-h"><h2>All projects</h2>{chips}</div>
   <div class="grid" data-list>{cards}</div>
 </section>
 """
-    page("projects/", "Projects", "Eleven projects by Yanlong Yang across generative models, radar and LiDAR perception, industry systems and public data tools.", body, "/projects/")
+    page("projects/", "Projects", "Ten projects by Yanlong Yang across generative models, radar and LiDAR perception, and industry systems.", body, "/projects/")
     for i, pr in enumerate(C.PROJECTS):
         prev = C.PROJECTS[i - 1] if i > 0 else None
         nxt = C.PROJECTS[i + 1] if i + 1 < len(C.PROJECTS) else None
