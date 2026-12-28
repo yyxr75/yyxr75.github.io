@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+<title>每日双语财经播客</title>
+<link>https://yyxr75.github.io/</link>
+<atom:link href="https://yyxr75.github.io/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+<language>zh-cn</language>
+<description>English-main bilingual finance briefing with Chinese explanations: US and China markets, macro events, watchpoints and English phrase recap. 英文主线、中文解释的每日财经播客，分析美股、中国股市、宏观经济与重要新闻事件。General information only, not personal investment advice. 内容为一般信息，不构成个人投资建议。</description>
+<itunes:author>Yanlong Yang</itunes:author>
+<itunes:owner>
+<itunes:name>Yanlong Yang</itunes:name>
+<itunes:email>yyxr164579504@gmail.com</itunes:email>
+</itunes:owner>
+<itunes:image href="https://yyxr75.github.io/podcast/cover.jpg"/>
+<itunes:category text="Business">
+<itunes:category text="Investing"/>
+</itunes:category>
+<itunes:explicit>false</itunes:explicit>
+<itunes:type>episodic</itunes:type>
+<item>
+<title>每日双语财经播客（双语版）：年末风险降温，Fed纪要与中国PMI在即</title>
+<description>English-main bilingual finance briefing with Chinese explanations: US and China markets, macro events, watchpoints and English phrase recap. 英文主线、中文解释，附英文词组复习；内容为一般信息，不构成个人投资建议。</description>
+<pubDate>Tue, 29 Dec 2026 08:46:10 +1000</pubDate>
+<enclosure url="https://muse.ai/podcasts/media/1523697644161790/7bc65c2f-6994-490d-b0c7-726a48c2272f/ep-1e33ecd7-2cd7-473d-80d0-33186dd66cd3.mp3" length="10199780" type="audio/mpeg"/>
+<guid isPermaLink="false">fedpmi-2294699f-2026-12-28</guid>
+<itunes:duration>636</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
+</channel>
+</rss>
