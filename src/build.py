@@ -78,7 +78,7 @@ def page(path, title, desc, body, active=""):
 <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
@@ -86,7 +86,7 @@ def page(path, title, desc, body, active=""):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4 5-3"/></svg></span>Yanlong Yang</a>
+    <a class="brand" href="/">Yanlong Yang</a>
     <nav class="nav" aria-label="Main">{nav}<a class="mail" href="mailto:{C.EMAIL}">Email</a></nav>
     <button class="theme" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
   </div>
@@ -145,61 +145,124 @@ def section_head(title, link=None, kicker=None):
 
 
 # ------------------------------------------------------------------ pages
+def home_pub(p, img=None, alt=""):
+    detail = f' · {p["detail"]}' if p.get("detail") else ""
+    au = ", ".join(f"<b>{a}</b>" if i == p["me"] else a for i, a in enumerate(p["authors"]))
+    lk = '<span class="sep">·</span>'.join(
+        f'<a href="{u}"{"" if u.startswith("/") else " rel=noopener"}>{t}</a>' for t, u in p["links"])
+    figure = f'<img src="{img}" alt="{alt}" loading="lazy">' if img else ""
+    return f"""<article class="pub home-pub{' plain' if not img else ''}" id="{p['id']}">
+      <div>
+        <p class="venue">{p['venue_short']}</p>
+        <h3><a href="/projects/{p['id']}/">{p['title']}</a></h3>
+        <p class="authors">{au}{detail}</p>
+        <p class="blurb">{p['blurb']}</p>
+        <p class="links">{lk}</p>
+      </div>
+      {figure}
+    </article>"""
+
+
 def home():
-    stats = "".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a, b in C.STATS)
-    feat_pubs = "".join(pub_row(p, with_fig=True) for p in C.PUBS if p["id"] in ("deblursdi", "radarinv", "ralibev"))
-    news = "".join(f'<li><span class="mono">{d}</span><span>{t}</span></li>' for d, t in C.NEWS)
-    feat = [p for p in C.PROJECTS if p.get("feat")]
-    title = {"ralibev": "RaLiBEV", "data-closed-loop": "Data closed-loop", "world-models": "World models",
-             "deblursdi": "DeblurSDI", "radarinv": "RadarINV", "self-diffusion": "Self-Diffusion",
-             "crocodile-detection": "Crocodile detection", "ausimmitool": "ausimmitool.com",
-             "mimo-radar": "MIMO radar chain", "thermal-reconstruction": "3D thermal body", "smart-car": "Smart car"}
-    pillars = "".join(
-        f'<div class="pillar"><h3>{t}</h3><p>{d}</p><ul class="skl">{"".join(f"<li>{k}</li>" for k in sk)}</ul>'
-        f'<p class="pl-links">{" · ".join(f'<a href="/projects/{s}/">{title[s]}</a>' for s in ps)}</p></div>'
-        for t, d, sk, ps in C.PILLARS)
-    cards = "".join(proj_card(p) for p in feat)
+    proof = "".join(f'<div><div class="num">{a}</div><div class="lab">{b}</div></div>' for a, b in C.STATS)
+    paths = "".join(
+        f'<div class="path"><h3>{t}</h3><p>{d}</p><ul>{"".join(f"<li>{b}</li>" for b in bullets)}</ul>'
+        f'<a class="more" href="{u}">{lt} →</a></div>'
+        for t, d, bullets, (lt, u) in C.PATHS)
+    interests = "".join(f"<li>{i}</li>" for i in C.INTERESTS)
+    by_id = {p["id"]: p for p in C.PUBS}
+    pubs = "".join([
+        home_pub(by_id["deblursdi"], "/images/projects/deblursdi/1.webp",
+                 "Blind deblurring results from the DeblurSDI paper"),
+        home_pub(by_id["radarinv"], "/images/projects/radarinv/1.webp",
+                 "Radar point-cloud enhancement framework from the RadarINV paper"),
+        home_pub(by_id["ralibev"], "/images/projects/ralibev/1.webp",
+                 "RaLiBEV radar and LiDAR fusion architecture"),
+        home_pub(by_id["self-diffusion"]),
+    ])
+    timeline = "".join(
+        f'<div class="tl-row"><div class="tl-when">{w}</div><div class="tl-what">'
+        f'<h3>{t}</h3><p class="where">{where}</p><p>{d}</p></div></div>'
+        for w, t, where, d in C.HOME_TIMELINE)
+    news = "".join(f'<li><span class="when">{d}</span><span>{t}</span></li>' for d, t in C.NEWS)
+    sep = '<span class="sep">·</span>'
+    hero_links = sep.join([
+        f'<a href="{C.CV_PDF}">Download CV</a>',
+        '<a href="#publications">Publications</a>',
+        f'<a href="mailto:{C.EMAIL}">Email</a>',
+        f'<a href="{C.SCHOLAR}" rel="noopener">Google Scholar</a>',
+        f'<a href="{C.GITHUB}" rel="noopener">GitHub</a>',
+        f'<a href="{C.ORCID}" rel="noopener">ORCID</a>',
+    ])
+    contact_links = sep.join([
+        f'<a href="{C.CV_PDF}">Download CV</a>',
+        f'<a href="{C.SCHOLAR}" rel="noopener">Google Scholar</a>',
+        f'<a href="{C.GITHUB}" rel="noopener">GitHub</a>',
+        f'<a href="{C.ORCID}" rel="noopener">ORCID</a>',
+    ])
     body = f"""
-<section class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-txt">
-      <p class="kicker">PhD candidate · James Cook University</p>
-      <h1>From sensors to <span class="acc">deployed AI.</span></h1>
-      <p class="lede">{C.TAGLINE}</p>
-      <p class="hero-meta mono">Cairns, Australia · Advisor Dr Tao Huang · Expected Oct 2027</p>
-      <div class="cta"><a class="btn btn-p" href="/research/">View research</a><a class="btn" href="{C.CV_PDF}">Download CV</a><button class="btn btn-g copy" type="button" data-copy="{C.EMAIL}">Copy email</button></div>
+<div class="wrap home">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">PhD Candidate · James Cook University</p>
+        <h1>Yanlong Yang</h1>
+        <p class="positioning">From sensors to deployed AI.</p>
+        <div class="bio">
+          <p>{C.TAGLINE}</p>
+          <p>{C.BIO[0]}</p>
+        </div>
+        <p class="hero-links">{hero_links}</p>
+        <p class="open-note"><span class="dot" aria-hidden="true"></span>Open to academic and industry roles.</p>
+      </div>
+      <figure class="portrait-fig">
+        <img class="portrait" src="/images/profile.jpg" alt="Portrait of Yanlong Yang" width="168" height="210">
+        <figcaption class="portrait-cap">Cairns, Australia</figcaption>
+      </figure>
     </div>
-    <div class="hero-fig">{fig("hero", "hero-svg")}<p class="cap">Four sides of my work: perception for autonomous driving, generative models, applied AI systems, and the signals and hardware underneath.</p></div>
+    <div class="proof" aria-label="Highlights"><div class="proof-grid">{proof}</div></div>
   </div>
-  <div class="wrap"><div class="stats">{stats}</div></div>
-</section>
 
-<section class="wrap blk">
-  {section_head("What I do", None, "Experience &amp; skills")}
-  <div class="pillars">{pillars}</div>
-</section>
+  <section class="reveal" aria-labelledby="paths-h">
+    <p class="sec-label">Two paths</p>
+    <h2 id="paths-h">Research, and the systems around it</h2>
+    <div class="paths">{paths}</div>
+  </section>
 
-<section class="wrap blk">
-  {section_head("Selected research", ("All publications", "/research/"), "Papers")}
-  <div class="pubs">{feat_pubs}</div>
-</section>
+  <section class="reveal" aria-labelledby="interests-h">
+    <p class="sec-label">Interests</p>
+    <h2 id="interests-h">What I work on</h2>
+    <ul class="interests">{interests}</ul>
+  </section>
 
-<section class="wrap blk two">
-  <div>
-    {section_head("News", None, "Recent")}
-    <ul class="news">{news}</ul>
-  </div>
-  <div class="about-mini">
-    {section_head("About", ("More about me", "/about/"), "Bio")}
-    <img class="avatar" src="/images/profile.jpg" alt="Portrait of Yanlong Yang" width="96" height="96">
-    <p>{C.BIO[1]}</p>
-  </div>
-</section>
+  <section class="reveal" id="publications" aria-labelledby="pubs-h">
+    <p class="sec-label">Selected publications</p>
+    <h2 id="pubs-h">Recent papers</h2>
+    {pubs}
+    <p class="all-link"><a href="/research/">All publications →</a></p>
+  </section>
 
-<section class="wrap blk">
-  {section_head("Selected projects", ("All 11 projects", "/projects/"), "Projects")}
-  <div class="grid">{cards}</div>
-</section>
+  <section class="reveal" aria-labelledby="exp-h">
+    <p class="sec-label">Experience &amp; education</p>
+    <h2 id="exp-h">The path so far</h2>
+    <div class="home-tl">{timeline}</div>
+    <p class="lede home-note">Outside research, I built <a href="https://ausimmitool.com" rel="noopener">ausimmitool.com</a>, a public data site for Australian skilled migration, using AI coding tools.</p>
+  </section>
+
+  <section class="reveal" aria-labelledby="news-h">
+    <p class="sec-label">News</p>
+    <h2 id="news-h">Recent updates</h2>
+    <ul class="news home-news">{news}</ul>
+  </section>
+
+  <section class="contact reveal" aria-labelledby="contact-h">
+    <p class="sec-label">Contact</p>
+    <h2 id="contact-h">Let&rsquo;s talk about what&rsquo;s next.</h2>
+    <p>I am glad to hear about research collaborations, academic opportunities, and industry roles in perception and applied AI.</p>
+    <a class="big-mail" href="mailto:{C.EMAIL}">{C.EMAIL}</a>
+    <p class="hero-links contact-links">{contact_links}</p>
+  </section>
+</div>
 """
     page("", C.NAME, "Yanlong Yang — PhD candidate at James Cook University: deep learning for autonomous-driving perception, generative models for inverse problems, and applied AI systems.", body)
 

@@ -55,6 +55,31 @@ NEWS = [
     ("May 2025", '<a href="/projects/radarinv/">RadarINV</a> released on arXiv; <a href="/projects/ralibev/">RaLiBEV</a> published in <em>IEEE TCSVT</em>.'),
 ]
 
+# Home dual-audience paths: (title, intro, [proof bullets], (link text, url))
+PATHS = [
+    ("For academia",
+     "Generative priors for sensing and inverse problems — radar super-resolution, blind image restoration, and world models for driving perception.",
+     ["First author, CVPR 2026", "Co-first author, IEEE TCSVT 2025", "Reviewer for AAAI and ICLR"],
+     ("Research &amp; publications", "/research/")),
+    ("For industry",
+     "Four years shipping perception at Vanjee Technology — radar signal chains, radar–LiDAR fusion, and a data closed-loop that keeps models improving after deployment.",
+     ["Led a three-person team; v1.0 shipped to customers", "9 granted invention patents",
+      "Field-deployed AI for the Queensland Government"],
+     ("Projects &amp; systems", "/projects/")),
+]
+
+# Home timeline: (when, title, where, description)
+HOME_TIMELINE = [
+    ("Apr 2024 – Present", "Doctoral Researcher", "James Cook University, Cairns",
+     "Generative priors for radar super-resolution and blind imaging; world models for perception; computer vision for the JCU × Queensland Government crocodile-detection system, deployed on a trailer-mounted camera platform for real-time public-safety monitoring."),
+    ("Jul 2020 – Mar 2024", "Algorithm Engineer", "Vanjee Technology, Beijing",
+     "Radar signal processing and radar–LiDAR perception for autonomous and vehicle–road cooperative driving. Built the MIMO radar signal-processing chain, and led a three-person team on a data closed-loop system — collect, clean and mine, retrain, redeploy — shipped to customers as v1.0. Nine granted invention patents."),
+    ("2017 – 2020", "MSc, Optical Engineering", "Beijing Institute of Technology",
+     "Thesis on 3D human thermal-surface reconstruction — hardware, software and mechanical design for a depth-and-thermal capture system."),
+    ("2013 – 2017", "BEng, Electronic Science and Technology", "Tianjin University",
+     "Honours thesis on THz spectroscopy of BST–silicon metamaterials. Hardware lead for a self-driving model car that won the National Second Prize at the NXP Cup in 2016."),
+]
+
 # ---------------------------------------------------------------- publications
 # me = index of the author to bold. kind: conference | journal | preprint
 PUBS = [
