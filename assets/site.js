@@ -1,4 +1,4 @@
-// Theme toggle, list filters, copy-email. The site works without this file.
+// Theme toggle, list filters, copy-email, gentle reveal. The site works without this file.
 (function () {
   var root = document.documentElement;
 
@@ -37,4 +37,19 @@
       else location.href = "mailto:" + t;
     });
   });
+
+  var els = document.querySelectorAll(".reveal");
+  if (els.length) {
+    if (!("IntersectionObserver" in window) ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach(function (el) { el.classList.add("in"); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+  }
 })();
